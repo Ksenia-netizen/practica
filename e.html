@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Туристический клуб</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #2c7873;
+      --secondary-color: #6fb98f;
+      --accent-color: #ff9a3c;
+      --light-color: #f4f9f4;
+      --dark-color: #004445;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    
+    header {
+      background: linear-gradient(rgba(0, 68, 69, 0.8), rgba(0, 68, 69, 0.9)), 
+                  url('https://images.unsplash.com/photo-1501555088652-021faa106b9b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 60px 20px 40px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: url('https://www.transparenttextures.com/patterns/soft-wallpaper.png');
+      opacity: 0.6;
+    }
+    
+    h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      animation: fadeInDown 1s ease;
+    }
+    
+    .subtitle {
+      font-size: 1.2rem;
+      margin-top: 15px;
+      opacity: 0.9;
+      animation: fadeIn 1.5s ease;
+    }
+    
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      padding: 30px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      border: none;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .card-image {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    
+    .card-image::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: linear-gradient(to top, rgba(255,255,255,0.9), transparent);
+    }
+    
+    .card-content {
+      padding: 20px;
+    }
+    
+    .card h2 {
+      margin: 0 0 15px;
+      color: var(--primary-color);
+      font-size: 1.5rem;
+    }
+    
+    .card p {
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    
+    .btn {
+      background: var(--primary-color);
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      display: inline-block;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(44, 120, 115, 0.3);
+    }
+    
+    .btn:hover {
+      background: var(--dark-color);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(44, 120, 115, 0.4);
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .modal-content {
+      background-color: white;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 16px;
+      width: 85%;
+      max-width: 900px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      animation: slideInDown 0.4s ease;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    
+    .close {
+      color: #aaa;
+      position: absolute;
+      right: 25px;
+      top: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    
+    .close:hover {
+      color: var(--primary-color);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      position: sticky;
+      top: 0;
+    }
+    
+    tr:hover {
+      background-color: rgba(111, 185, 143, 0.1);
+    }
+    
+    .search-container {
+      margin-bottom: 25px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    
+    .search-container input, .search-container select {
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 50px;
+      flex-grow: 1;
+      min-width: 200px;
+      transition: all 0.3s;
+    }
+    
+    .search-container input:focus, .search-container select:focus {
+      border-color: var(--primary-color);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(44, 120, 115, 0.2);
+    }
+    
+    .search-container button {
+      padding: 10px 20px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-container button:hover {
+      background-color: var(--dark-color);
+      transform: translateY(-2px);
+    }
+    
+    /* Анимации */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Декоративные элементы */
+    .mountain-icon {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      opacity: 0.1;
+      right: 20px;
+      top: 20px;
+    }
+    
+    footer {
+      background: var(--dark-color);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    
+    /* Меню */
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1001;
+      cursor: pointer;
+      background: rgba(255,255,255,0.2);
+      border-radius: 5px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.3s;
+    }
+    
+    .menu-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    
+    .menu-line {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 3px;
+    }
+    
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 280px;
+      height: 100%;
+      background: white;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+      transition: all 0.3s;
+      padding: 20px;
+    }
+    
+    .sidebar.open {
+      left: 0;
+    }
+    
+    .admin-info {
+      margin-top: 50px;
+      padding: 15px;
+      background: #f5f5f5;
+      border-radius: 8px;
+    }
+    
+    .admin-info h3 {
+      margin-top: 0;
+      color: var(--primary-color);
+    }
+    
+    .admin-info p {
+      margin-bottom: 5px;
+    }
+    
+    /* Адаптивность */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 15px;
+      }
+      
+      .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+      }
+      
+      header {
+        padding: 40px 15px;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .sidebar {
+        width: 250px;
+      }
+    }
+  
+/* Page load animation */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body {
+  animation: pageFadeIn 1s ease-out;
+}
+
+</style>
+</head>
+<body>
+  <!-- Кнопка меню -->
+  <div class="menu-btn" onclick="toggleMenu()">
+    <div class="menu-line"></div>
+    <div class="menu-line"></div>
+    <div class="menu-line"></div>
+  </div>
+  
+  <!-- Боковое меню -->
+  <div class="sidebar" id="sidebar">
+    <div class="admin-info">
+      <h3>Администратор</h3>
+      <p><strong>Имя:</strong> Иванова Анна Сергеевна</p>
+      <p><strong>Телефон:</strong> +7 (123) 456-78-90</p>
+      <p><strong>Email:</strong> admin@horizont-club.ru</p>
+    </div>
+  </div>
+  
+  <header>
+    <h1>Информационная система туристического клуба</h1>
+    <p class="subtitle">Откройте для себя мир приключений вместе с нами</p>
+    <svg class="mountain-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
+      <path d="M12 3L2 21h20L12 3zm0 4.47L16.53 15h-9.06L12 7.47z"/>
+    </svg>
+  </header>
+  
+  <div class="container">
+    <div class="card">
+      <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+      <div class="card-content">
+        <h2>Туристы</h2>
+        <p>Поиск по секции, группе, полу, году рождения и возрасту.</p>
+        <button class="btn" onclick="openModal('tourists')">Открыть</button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1543351611-58f69d7c1781?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+      <div class="card-content">
+        <h2>Тренеры</h2>
+        <p>Поиск по секции, специализации, возрасту, полу, зарплате.</p>
+        <button class="btn" onclick="openModal('coaches')">Открыть</button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+      <div class="card-content">
+        <h2>Соревнования</h2>
+        <p>Список соревнований, в которых участвовали спортсмены.</p>
+        <button class="btn" onclick="openModal('competitions')">Открыть</button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb00913c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+      <div class="card-content">
+        <h2>Тренировки</h2>
+        <p>Фильтрация по группе и периоду.</p>
+        <button class="btn" onclick="openModal('trainings')">Открыть</button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+      <div class="card-content">
+        <h2>Походы</h2>
+        <p>Сведения о маршрутах, категориях и инструкторах.</p>
+        <button class="btn" onclick="openModal('hikes')">Открыть</button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+      <div class="card-content">
+        <h2>Нагрузка тренеров</h2>
+        <p>Анализ часов и видов занятий за период.</p>
+        <button class="btn" onclick="openModal('workload')">Открыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальные окна -->
+  <div id="touristsModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('touristsModal')">&times;</span>
+      <h2>Список туристов</h2>
+      <p>В этом разделе представлена информация о всех участниках туристического клуба. Вы можете фильтровать список по различным параметрам.</p>
+      
+      <div class="search-container">
+        <input type="text" id="touristSearch" placeholder="Поиск по имени">
+        <select id="touristSection">
+          <option value="">Все секции</option>
+          <option value="1">Горный туризм</option>
+          <option value="2">Водный туризм</option>
+          <option value="3">Пеший туризм</option>
+        </select>
+        <select id="touristGender">
+          <option value="">Все</option>
+          <option value="Мужской">Мужской</option>
+          <option value="Женский">Женский</option>
+        </select>
+        <input type="number" id="touristAgeFrom" placeholder="Возраст от" min="0">
+        <input type="number" id="touristAgeTo" placeholder="Возраст до" min="0">
+         <select id="touristClubTime">
+           <option value="">Любое время</option>
+           <option value="1">Менее года</option>
+           <option value="2">1-3 года</option>
+           <option value="3">Более 3 лет</option>
+         </select>
+        <button onclick="searchTourists()">Поиск</button>
+      </div>
+      
+      <table id="touristsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>ФИО</th>
+            <th>Дата рождения</th>
+            <th>Пол</th>
+            <th>Тип</th>
+            <th>Секция</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="coachesModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('coachesModal')">&times;</span>
+      <h2>Список тренеров</h2>
+      <p>Здесь представлена информация о тренерах клуба. Вы можете увидеть их специализацию, секцию и уровень зарплаты.</p>
+      
+      <div class="search-container">
+        <input type="text" id="coachSearch" placeholder="Поиск по имени">
+        <select id="coachSection">
+          <option value="">Все секции</option>
+          <option value="1">Горный туризм</option>
+          <option value="2">Водный туризм</option>
+          <option value="3">Пеший туризм</option>
+        </select>
+        <select id="coachGender">
+          <option value="">Все</option>
+          <option value="Мужской">Мужской</option>
+          <option value="Женский">Женский</option>
+        </select>
+        <input type="number" id="coachAgeFrom" placeholder="Возраст от" min="0">
+        <input type="number" id="coachAgeTo" placeholder="Возраст до" min="0">
+        <select id="coachWorkTime">
+          <option value="">Любое время</option>
+          <option value="1">Менее года</option>
+          <option value="2">1-3 года</option>
+          <option value="3">Более 3 лет</option>
+        </select>
+        <button onclick="searchCoaches()">Поиск</button>
+      </div>
+      
+      <table id="coachesTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>ФИО</th>
+            <th>Специализация</th>
+            <th>Секция</th>
+            <th>Зарплата</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="competitionsModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('competitionsModal')">&times;</span>
+      <h2>Список соревнований</h2>
+      <p>В этом разделе вы можете увидеть информацию о предстоящих и прошедших соревнованиях, в которых участвовали члены клуба.</p>
+      
+      <div class="search-container">
+        <input type="text" id="competitionSearch" placeholder="Поиск по названию">
+        <button onclick="searchCompetitions()">Поиск</button>
+      </div>
+      
+      <table id="competitionsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Дата</th>
+            <th>Место проведения</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Данные будут загружены через JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="trainingsModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('trainingsModal')">&times;</span>
+      <h2>Расписание тренировок</h2>
+      <p>Здесь представлено расписание тренировок для всех групп. Вы можете фильтровать по дате и группе.</p>
+      
+      <div class="search-container">
+        <input type="date" id="trainingDateFrom" placeholder="Дата с">
+        <input type="date" id="trainingDateTo" placeholder="Дата по">
+        <select id="trainingGroup">
+          <option value="">Все группы</option>
+          <option value="1">Начинающие</option>
+          <option value="2">Средний уровень</option>
+          <option value="3">Продвинутые</option>
+        </select>
+        <button onclick="searchTrainings()">Поиск</button>
+      </div>
+      
+      <table id="trainingsTable">
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Время</th>
+            <th>Группа</th>
+            <th>Тренер</th>
+            <th>Тип тренировки</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2025-05-10</td>
+            <td>18:00-20:00</td>
+            <td>Начинающие</td>
+            <td>Сидоров А.П.</td>
+            <td>Техника передвижения</td>
+          </tr>
+          <tr>
+            <td>2025-05-12</td>
+            <td>17:00-19:00</td>
+            <td>Средний уровень</td>
+            <td>Кузнецова О.И.</td>
+            <td>Работа с веревкой</td>
+          </tr>
+          <tr>
+            <td>2025-05-15</td>
+            <td>19:00-21:00</td>
+            <td>Продвинутые</td>
+            <td>Рябов Д.П.</td>
+            <td>Тактика прохождения</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="hikesModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('hikesModal')">&times;</span>
+      <h2>Планируемые походы</h2>
+      <p>В этом разделе представлена информация о предстоящих походах, их маршрутах и инструкторах.</p>
+      
+      <div class="search-container">
+        <select id="hikeDifficulty">
+          <option value="">Все категории</option>
+          <option value="1">1 категория</option>
+          <option value="2">2 категория</option>
+          <option value="3">3 категория</option>
+        </select>
+        <input type="date" id="hikeDateFrom" placeholder="Дата с">
+        <input type="date" id="hikeDateTo" placeholder="Дата по">
+        <button onclick="searchHikes()">Поиск</button>
+      </div>
+      
+      <table id="hikesTable">
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Дата начала</th>
+            <th>Дата окончания</th>
+            <th>Категория</th>
+            <th>Инструктор</th>
+            <th>Участников</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Поход на Эльбрус</td>
+            <td>2025-07-15</td>
+            <td>2025-07-25</td>
+            <td>3 категория</td>
+            <td>Сидоров А.П.</td>
+            <td>8</td>
+          </tr>
+          <tr>
+            <td>Сплав по реке Белая</td>
+            <td>2025-08-10</td>
+            <td>2025-08-17</td>
+            <td>2 категория</td>
+            <td>Кузнецова О.И.</td>
+            <td>12</td>
+          </tr>
+          <tr>
+            <td>Пеший поход по Крыму</td>
+            <td>2025-09-05</td>
+            <td>2025-09-12</td>
+            <td>1 категория</td>
+            <td>Рябов Д.П.</td>
+            <td>15</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="workloadModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('workloadModal')">&times;</span>
+      <h2>Нагрузка тренеров</h2>
+      <p>В этом разделе вы можете увидеть нагрузку тренеров за выбранный период.</p>
+      
+      <div class="search-container">
+        <input type="date" id="workloadDateFrom" placeholder="Дата с">
+        <input type="date" id="workloadDateTo" placeholder="Дата по">
+        <button onclick="searchWorkload()">Поиск</button>
+      </div>
+      
+      <table id="workloadTable">
+        <thead>
+          <tr>
+            <th>Тренер</th>
+            <th>Кол-во тренировок</th>
+            <th>Часы</th>
+            <th>Группы</th>
+            <th>Типы занятий</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Сидоров А.П.</td>
+            <td>12</td>
+            <td>24</td>
+            <td>Начинающие, Продвинутые</td>
+            <td>Техника, Тактика</td>
+          </tr>
+          <tr>
+            <td>Кузнецова О.И.</td>
+            <td>10</td>
+            <td>20</td>
+            <td>Средний уровень</td>
+            <td>Работа с веревкой</td>
+          </tr>
+          <tr>
+            <td>Рябов Д.П.</td>
+            <td>8</td>
+            <td>16</td>
+            <td>Продвинутые</td>
+            <td>Тактика, Ориентирование</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Туристический клуб "Горизонт". Все права защищены.</p>
+  </footer>
+
+  <script>
+    // Пример данных (в реальном приложении данные будут загружаться с сервера)
+    const touristsData = [
+      { id: 1, name: "Иванов Петр Петрович", birth_date: "1995-04-01", gender: "Мужской", type: "Любитель", section: "Горный туризм" },
+      { id: 2, name: "Смирнова Светлана Ивановна", birth_date: "1989-08-15", gender: "Женский", type: "Спортсмен", section: "Горный туризм" },
+      { id: 3, name: "Петров Алексей Дмитриевич", birth_date: "1990-06-20", gender: "Мужской", type: "Тренер", section: "Пеший туризм" },
+      { id: 4, name: "Морозова Анна Игоревна", birth_date: "1988-07-14", gender: "Женский", type: "Любитель", section: "Водный туризм" },
+      { id: 5, name: "Крылов Игорь Андреевич", birth_date: "1991-10-23", gender: "Мужской", type: "Спортсмен", section: "Пеший туризм" }
+    ];
+
+    const coachesData = [
+      { id: 1, name: "Сидоров Алексей Петрович", specialization: "Горные походы", section: "Горный туризм", salary: 40000 },
+      { id: 2, name: "Кузнецова Ольга Ивановна", specialization: "Рафтинг", section: "Водный туризм", salary: 42000 },
+      { id: 3, name: "Рябов Дмитрий Петрович", specialization: "Туризм для начинающих", section: "Пеший туризм", salary: 43000 }
+    ];
+
+    const competitionsData = [
+      { id: 1, name: "Весенний турнир", date: "2025-04-01", location: "Москва" },
+      { id: 2, name: "Летний поход", date: "2025-06-15", location: "Сочи" },
+      { id: 3, name: "Финал сезона", date: "2025-12-01", location: "Казань" }
+    ];
+
+    // Функция для открытия/закрытия меню
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('open');
+    }
+
+    // Функции для работы с модальными окнами
+    function openModal(type) {
+      const modalId = `${type}Modal`;
+      document.getElementById(modalId).style.display = "block";
+      
+      // Загрузка данных при открытии модального окна
+      if (type === 'tourists') {
+        loadTouristsData();
+      } else if (type === 'coaches') {
+        loadCoachesData();
+      } else if (type === 'competitions') {
+        loadCompetitionsData();
+      }
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = "none";
+    }
+
+    // Функции для загрузки данных в таблицы
+    function loadTouristsData(filter = {}) {
+      const tbody = document.querySelector('#touristsTable tbody');
+      tbody.innerHTML = '';
+      
+      let filteredData = touristsData;
+      
+      if (filter.name) {
+        filteredData = filteredData.filter(t => t.name.toLowerCase().includes(filter.name.toLowerCase()));
+      }
+      
+      if (filter.section) {
+        filteredData = filteredData.filter(t => t.section === filter.section);
+      }
+      
+      if (filter.gender) {
+        filteredData = filteredData.filter(t => t.gender === filter.gender);
+      }
+      
+      filteredData.forEach(tourist => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${tourist.id}</td>
+          <td>${tourist.name}</td>
+          <td>${tourist.birth_date}</td>
+          <td>${tourist.gender}</td>
+          <td>${tourist.type}</td>
+          <td>${tourist.section}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function loadCoachesData(filter = {}) {
+      const tbody = document.querySelector('#coachesTable tbody');
+      tbody.innerHTML = '';
+      
+      let filteredData = coachesData;
+      
+      if (filter.name) {
+        filteredData = filteredData.filter(c => c.name.toLowerCase().includes(filter.name.toLowerCase()));
+      }
+      
+      if (filter.section) {
+        filteredData = filteredData.filter(c => c.section === filter.section);
+      }
+      
+      filteredData.forEach(coach => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${coach.id}</td>
+          <td>${coach.name}</td>
+          <td>${coach.specialization}</td>
+          <td>${coach.section}</td>
+          <td>${coach.salary} руб.</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function loadCompetitionsData(filter = {}) {
+      const tbody = document.querySelector('#competitionsTable tbody');
+      tbody.innerHTML = '';
+      
+      let filteredData = competitionsData;
+      
+      if (filter.name) {
+        filteredData = filteredData.filter(c => c.name.toLowerCase().includes(filter.name.toLowerCase()));
+      }
+      
+      filteredData.forEach(competition => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${competition.id}</td>
+          <td>${competition.name}</td>
+          <td>${competition.date}</td>
+          <td>${competition.location}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Функции поиска
+    function searchTourists() {
+      const name = document.getElementById('touristSearch').value;
+      const section = document.getElementById('touristSection').value;
+      const gender = document.getElementById('touristGender').value;
+      
+      const sectionNames = {
+        '1': 'Горный туризм',
+        '2': 'Водный туризм',
+        '3': 'Пеший туризм'
+      };
+      
+      loadTouristsData({
+        name: name,
+        section: section ? sectionNames[section] : '',
+        gender: gender
+      });
+    }
+
+    function searchCoaches() {
+      const name = document.getElementById('coachSearch').value;
+      const section = document.getElementById('coachSection').value;
+      
+      const sectionNames = {
+        '1': 'Горный туризм',
+        '2': 'Водный туризм',
+        '3': 'Пеший туризм'
+      };
+      
+      loadCoachesData({
+        name: name,
+        section: section ? sectionNames[section] : ''
+      });
+    }
+
+    function searchCompetitions() {
+      const name = document.getElementById('competitionSearch').value;
+      loadCompetitionsData({ name: name });
+    }
+
+    // Заглушки для новых функций поиска
+    function searchTrainings() {
+      alert('Функция поиска тренировок будет реализована в будущем');
+    }
+
+    function searchHikes() {
+      alert('Функция поиска походов будет реализована в будущем');
+    }
+
+    function searchWorkload() {
+      alert('Функция анализа нагрузки будет реализована в будущем');
+    }
+
+    // Закрытие модального окна при клике вне его
+    window.onclick = function(event) {
+      if (event.target.className === 'modal') {
+        event.target.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
